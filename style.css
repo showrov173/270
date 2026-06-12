@@ -1,0 +1,647 @@
+/* ====================================================
+   GLOBAL STYLES & TYPOGRAPHY
+==================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #3b82f6;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --dark: #0f172a;
+    --dark-light: #1e293b;
+    --bg-color: #f1f5f9;
+    --text-color: #000000;
+    --text-muted: #475569;
+    --border: #cbd5e1;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Hind Siliguri', sans-serif; 
+}
+
+body { 
+    background: var(--bg-color); 
+    color: var(--text-color); 
+    overflow-x: hidden; 
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5; 
+}
+
+.hidden { 
+    display: none !important; 
+}
+
+/* ====================================================
+   CUSTOM SCROLLBAR (NEW: For Premium Look)
+==================================================== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* ====================================================
+   MAIN LAYOUT & SIDEBAR (UPDATED)
+==================================================== */
+.pos-container { 
+    display: flex; 
+    width: 100%; 
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 270px; /* সাইডবার চওড়া করা হয়েছে */
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 4px 0 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+.sidebar .shop-header {
+    padding: 30px 20px;
+    background: rgba(255,255,255,0.03);
+    margin-bottom: 10px;
+}
+
+.sidebar .shop-header h2 { 
+    color: #ffffff !important; 
+    font-size: 22px !important;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.nav-menu { 
+    flex: 1; 
+    list-style: none; 
+    padding: 10px 15px; 
+    overflow-y: auto; 
+}
+.nav-menu li {
+    padding: 22px 20px; /* 🟢 উপরে-নিচে সাইজ অনেক বড় করা হয়েছে (আগে 14px ছিল) */
+    cursor: pointer;
+    font-size: 18px; /* 🟢 লেখাও আরেকটু বড় করা হয়েছে */
+    display: flex;
+    align-items: center;
+    gap: 20px; /* 🟢 আইকন ও লেখার মাঝের গ্যাপ বাড়ানো হয়েছে */
+    transition: all 0.2s ease;
+    color: #cbd5e1 !important; 
+    font-weight: 500;
+    border-radius: 14px; /* 🟢 বক্সের কোনাগুলো একটু বেশি রাউন্ড করা হয়েছে */
+    margin-bottom: 14px; /* 🟢 দুইটা মেনু বক্সের মাঝখানের ফাঁকা জায়গা বাড়ানো হয়েছে */
+}
+
+.nav-menu li i { 
+    width: 32px; /* 🟢 আইকনের জায়গা বাড়ানো হয়েছে */
+    font-size: 24px; /* 🟢 আইকনগুলো বড় করা হয়েছে */
+    text-align: center; 
+    color: #ffffff !important; 
+    transition: 0.3s;
+}
+
+
+.nav-menu li:hover {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--primary) !important;
+    transform: translateX(5px);
+}
+
+.nav-menu li.active {
+    background: var(--primary);
+    color: #ffffff !important;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.nav-menu li.active i {
+    color: #ffffff !important;
+}
+
+/* ====================================================
+   MAIN CONTENT AREA
+==================================================== */
+.main-content {
+    flex: 1;
+    padding: 20px 30px;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--bg-color);
+}
+
+.page-section { 
+    display: none; 
+    animation: fadeIn 0.3s; 
+}
+
+.page-section.active { 
+    display: block; 
+}
+
+@keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(10px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+.header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+.header-bar h2 { 
+    color: #000000 !important; 
+    font-weight: 700; 
+} 
+
+/* ====================================================
+   CARDS & GRIDS
+==================================================== */
+.grid-container { 
+    display: grid; 
+    gap: 20px; 
+}
+
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+.summary-cards { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+    gap: 20px; 
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.card:hover { 
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1); 
+    transform: translateY(-2px); 
+}
+
+.card h3 { 
+    font-size: 15px; 
+    color: #000000; 
+    margin-bottom: 10px; 
+    font-weight: 700; 
+}
+
+.card h2 { 
+    font-size: 24px; 
+    color: #000000; 
+    font-weight: 800; 
+}
+
+/* ====================================================
+   FORMS, INPUTS & BUTTONS
+==================================================== */
+input, 
+select, 
+textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+    color: #000000 !important; 
+    font-weight: 600;
+    background: #ffffff;
+}
+
+input:focus, select:focus, textarea:focus { 
+    border-color: var(--primary); 
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.1); 
+}
+
+input::placeholder, textarea::placeholder {
+    color: #94a3b8 !important;
+    font-weight: 400;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary { background: var(--primary); color: #ffffff !important; }
+.btn-primary:hover { background: #2563eb; }
+
+.btn-success { background: var(--success); color: #ffffff !important; }
+.btn-success:hover { background: #059669; }
+
+.btn-danger { background: var(--danger); color: #ffffff !important; }
+.btn-danger:hover { background: #dc2626; }
+
+.btn-warning { background: var(--warning); color: #000000 !important; }
+.btn-warning:hover { background: #d97706; color: #fff !important; }
+
+.btn-info { background: #0ea5e9; color: #ffffff !important; }
+.btn-info:hover { background: #0284c7; }
+
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary) !important; }
+.btn-outline:hover { background: var(--primary); color: #ffffff !important; }
+
+.btn-small { padding: 6px 10px; font-size: 13px; border-radius: 5px; }
+
+/* Admin Tabs */
+.admin-tab-btn {
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+.admin-tab-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(56, 189, 248, 0.2);
+}
+
+/* ====================================================
+   TABLES
+==================================================== */
+.data-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 15px; 
+    background: white; 
+    border-radius: 8px; 
+    overflow: hidden; 
+}
+
+.data-table thead { 
+    background: var(--dark-light); 
+}
+
+.data-table thead tr th { 
+    padding: 12px 15px; 
+    text-align: left; 
+    font-size: 14px; 
+    color: #ffffff !important; 
+}
+
+.data-table tbody tr { 
+    border-bottom: 1px solid var(--border); 
+    transition: 0.2s; 
+}
+
+.data-table tbody tr:hover { 
+    background: #f8fafc; 
+}
+
+.data-table tbody tr td { 
+    padding: 12px 15px; 
+    font-size: 15px; 
+    color: #000000 !important; 
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+/* ====================================================
+   DROPDOWNS (Autocomplete)
+==================================================== */
+.custom-dropdown { position: relative; width: 100%; }
+
+.dropdown-list {
+    position: absolute;
+    top: 100%; left: 0; width: 100%;
+    background: white; border: 1px solid var(--border);
+    border-radius: 8px; max-height: 250px; overflow-y: auto;
+    z-index: 100; box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+.dropdown-list .item { 
+    padding: 12px 15px; cursor: pointer; border-bottom: 1px solid #cbd5e1; color: #000000 !important; font-weight: bold; 
+}
+
+.dropdown-list .item:hover { background: #eff6ff; }
+
+/* ====================================================
+   BILLING & SELL PAGE LAYOUT
+==================================================== */
+.billing-container { display: flex; gap: 20px; align-items: flex-start; }
+
+.billing-left { 
+    flex: 2; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+}
+
+.billing-right {
+    flex: 1; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    position: sticky; top: 20px;
+}
+
+.calculation-box p { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 16px; font-weight: 700; color: #000000; }
+.grand-total { font-size: 26px; font-weight: 800; color: var(--primary) !important; text-align: center; border-top: 2px dashed var(--border); padding-top: 15px; margin-top: 10px; }
+
+/* ====================================================
+   MODALS
+==================================================== */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.8); display: flex; justify-content: center; align-items: center;
+    z-index: 100000; backdrop-filter: blur(4px);
+}
+
+.modal-content {
+    background: white; padding: 25px; border-radius: 15px; width: 90%; max-width: 500px;
+    max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    animation: scaleIn 0.3s;
+}
+
+@keyframes scaleIn { 
+    from { transform: scale(0.9); opacity: 0; } 
+    to { transform: scale(1); opacity: 1; } 
+}
+
+/* ====================================================
+   TOGGLE SWITCH
+==================================================== */
+.switch { position: relative; display: inline-block; width: 46px; height: 24px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; }
+input:checked + .slider { background-color: var(--success); }
+input:checked + .slider:before { transform: translateX(22px); }
+.slider.round { border-radius: 34px; }
+.slider.round:before { border-radius: 50%; }
+
+/* ====================================================
+   TABLET & MOBILE VIEW ADJUSTMENTS (UPDATED)
+==================================================== */
+
+/* Tablet View */
+@media (max-width: 1024px) {
+    .sidebar { width: 240px; }
+    .nav-menu li { font-size: 16px; padding: 12px 15px; }
+    .main-content { padding: 20px; }
+}
+
+/* Mobile View (Bottom App Navigation) */
+@media (max-width: 768px) {
+    .pos-container { flex-direction: column; }
+    
+    .sidebar { 
+        width: 100%; height: 75px; position: fixed; bottom: 0; top: auto; flex-direction: row; 
+        box-shadow: 0 -4px 20px rgba(0,0,0,0.15); border-radius: 20px 20px 0 0; padding: 0; 
+        background: #0f172a; backdrop-filter: blur(10px); z-index: 9999;
+    }
+    
+    .sidebar .shop-header, .sidebar .admin-footer, #google_translate_element { display: none !important; }
+    
+    .nav-menu { 
+        display: flex; flex-direction: row; padding: 0 10px; gap: 5px; 
+        overflow-x: auto; overflow-y: hidden; align-items: center; 
+        scrollbar-width: none; 
+    }
+    .nav-menu::-webkit-scrollbar { display: none; }
+    
+    .nav-menu li { 
+        min-width: 80px; height: 100%; flex-direction: column; gap: 4px; 
+        padding: 10px 5px; font-size: 11px; justify-content: center; 
+        border-radius: 0; margin-bottom: 0; background: transparent !important; 
+        box-shadow: none !important; color: #94a3b8 !important; white-space: nowrap; transform: none;
+    }
+    
+    .nav-menu li i { font-size: 22px; margin: 0; }
+    
+    .nav-menu li.active { color: var(--primary) !important; border-bottom: 3px solid var(--primary); }
+    .nav-menu li.active i { color: var(--primary) !important; }
+    
+    .main-content { padding: 15px; padding-bottom: 90px !important; }
+    
+    .header-bar { flex-direction: column; align-items: flex-start; gap: 10px; padding: 15px; }
+    .header-bar h2 { font-size: 18px !important; }
+    .header-bar > div:last-child { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+    
+    .billing-container { flex-direction: column; }
+    .billing-left, .billing-right { min-width: 100%; width: 100%; flex: none; }
+    .billing-right { position: static; margin-top: 5px; padding: 15px; }
+
+    #super-admin-panel > div { margin: 10px auto; padding: 15px; }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 480px) {
+    .nav-menu li { min-width: 70px; }
+    .summary-cards { grid-template-columns: 1fr 1fr; }
+}
+
+/* ====================================================
+   PRINT MEDIA STYLES
+==================================================== */
+@media print {
+    body > *:not(#print-area) { display: none !important; }
+    #print-area { display: block !important; width: 100%; margin: 0; padding: 0; }
+    .no-print { display: none !important; }
+    .card { border: none; box-shadow: none; padding: 0; }
+    .print-only { display: block !important; }
+    table { width: 100%; }
+    th, td { color: #000000 !important; border: 1px solid #000; padding: 8px; }
+    thead tr th { background: #f1f5f9 !important; color: #000000 !important; }
+}
+
+.print-only { display: none; }
+
+/* ====================================================
+   NEW FEATURES & MODULES (38-Point Update)
+==================================================== */
+
+/* 1. AI Advisor Widget */
+.ai-advisor-widget {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: #38bdf8;
+    border: 1px solid #38bdf8;
+    border-radius: 12px;
+    padding: 15px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.15);
+}
+
+.ai-pulse {
+    animation: ai-glow 2s infinite;
+}
+
+@keyframes ai-glow {
+    0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+}
+
+/* 2. Voice Search Mic Button */
+.mic-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+    box-shadow: 0 2px 5px rgba(239, 68, 68, 0.4);
+}
+
+.mic-btn.recording {
+    animation: ai-glow 1s infinite;
+    background: #dc2626;
+}
+
+/* 3. Live bKash Notification Toast */
+.bkash-toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #e81c76; /* bKash Brand Color */
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(232, 28, 118, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 999999;
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: bold;
+}
+
+.bkash-toast.show {
+    transform: translateX(0);
+}
+
+/* 4. Staff PIN Lock Keypad */
+.pin-pad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 280px;
+    margin: 0 auto 15px auto;
+}
+
+.pin-btn {
+    background: #f1f5f9;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 24px;
+    padding: 15px 0;
+    cursor: pointer;
+    color: #0f172a;
+    transition: 0.2s;
+    font-weight: bold;
+    text-align: center;
+}
+
+.pin-btn:active {
+    background: #e2e8f0;
+    transform: scale(0.95);
+}
+
+body.dark-mode .pin-btn {
+    background: #1e293b;
+    border-color: #334155;
+    color: #f8fafc;
+}
+
+/* 5. Professional Customer Catalog Grid */
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.catalog-card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.catalog-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+    border-color: #38bdf8;
+}
+
+.catalog-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    border: 1px solid #f1f5f9;
+}
+
+.catalog-card h3 {
+    font-size: 18px;
+    color: #0f172a;
+    margin-bottom: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.catalog-card .catalog-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #10b981;
+}
+
+body.dark-mode .catalog-card {
+    background: #1e293b;
+    border-color: #334155;
+}
+body.dark-mode .catalog-card h3 {
+    color: #f8fafc;
+}
+
+/* 6. Utility Classes for Fixes */
+.text-red-highlight {
+    color: #dc2626 !important;
+    font-weight: bold;
+}
